@@ -1,5 +1,9 @@
 # ScholarChain on AWS Emulator
 
+Andres Popoca (apopo4), CS441 Cloud Computing, Fall 2026. AWS Emulator bonus.
+
+Repository: https://github.com/majorandres/scholarchain-aws-emulator (branch `emulator-bonus`).
+
 This folder documents how I used [AWS Emulator](https://github.com/aws/aws-emulator) to test parts of
 ScholarChain, my CS441 project, on my own machine without an AWS bill. The repository is a copy of the
 submitted project at tag `v1.0` (commit `bd5cec3`) on a branch `emulator-bonus`. The submitted repository
@@ -235,6 +239,7 @@ Or run all of it with pauses, as in the video: `bash emulator/demo.sh` (it start
 - `env.sh`: environment for the CLI, Terraform and SDKs.
 - `run-storage-contract.sh`: E3 and E4.
 - `run-sqs-dlq.sh`: E5.
-- `logs/`: the output of every run.
+- `demo.sh`: the live demonstration in the video (a fresh emulator, then E1 to E5 with pauses).
+- `logs/`: the output of every run (`logs/demo/` is the demonstration run).
 - Changed outside this folder: `infra/terraform/envs/emulator/main.tf` (E2) and
   `modules/storage/src/test/scala/org/scholarchain/storage/StoreHarness.scala` (E4).
