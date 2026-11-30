@@ -2,7 +2,9 @@
 # envs/course, local state, both toggles off (the toggled resources are simply not present here),
 # and only the modules the emulator is assumed to support: foundation, network (no NAT), data lake,
 # DynamoDB, SQS, ECR, IAM with Secrets Manager containers, observability, and Step Functions.
-# Left out because the emulator's support is unconfirmed: Neptune, S3 Vectors, EMR, the runtime
+# Emulator bonus (2026-11-30): S3 Vectors added after AWS Emulator 1.0.828's fidelity scores showed
+# it supported (204 of 228 fidelity tests pass; PutVectors and QueryVectors all pass).
+# Still left out: Neptune (its data-plane API passes 0 of 34 fidelity tests), EMR, the runtime
 # compute and ingress module, and the budget and CloudTrail module.
 #
 # The emulator endpoint is a fixed local address, held in var.emulator_endpoint (this root only; no
@@ -29,6 +31,7 @@ provider "aws" {
     ecr            = var.emulator_endpoint
     iam            = var.emulator_endpoint
     s3             = var.emulator_endpoint
+    s3vectors      = var.emulator_endpoint
     secretsmanager = var.emulator_endpoint
     sfn            = var.emulator_endpoint
     sqs            = var.emulator_endpoint
@@ -87,6 +90,15 @@ module "data_lake" {
   cleanup_mode  = true # the emulator holds throwaway data
 }
 
+module "s3_vectors" {
+  source = "../../modules/s3_vectors"
+
+  name_prefix   = module.foundation.name_prefix
+  bucket_suffix = local.account_id
+  dimension     = 1024 # voyage-4-lite, as in envs/course (decision T9)
+  cleanup_mode  = true # the emulator holds throwaway data
+}
+
 module "dynamodb" {
   source = "../../modules/dynamodb"
 
@@ -114,7 +126,7 @@ module "iam" {
   account_id          = local.account_id
   bucket_arns         = module.data_lake.bucket_arns
   table_arns          = module.dynamodb.table_arns
-  vector_index_arns   = {} # S3 Vectors is not in the emulator root
+  vector_index_arns   = module.s3_vectors.index_arns
   queue_arns          = module.messaging.queue_arns
   ecr_repository_arns = module.ecr.repository_arns
   log_group_prefix    = local.log_group_prefix

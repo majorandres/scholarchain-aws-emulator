@@ -1,5 +1,9 @@
 # ScholarChain
 
+> **AWS Emulator bonus.** This repository is a copy of the submitted ScholarChain project (tag `v1.0`,
+> commit `bd5cec3`) with experiments that test it on AWS Emulator. The write-up, scripts and logs are in
+> [`emulator/README.md`](emulator/README.md). The rest of this README is the submitted project's, unchanged.
+
 **Student:** Andres Popoca, apopo4@uic.edu
 
 **Problem statement.** Collaboration questions about researchers ("who are this person's direct coauthors, which community are they in, what path connects two people, who bridges two groups") cannot be answered reliably from a flat bibliography: the same person appears under several spellings and identifiers, the same work appears in several sources, and a fluent language model can state a collaboration that no record supports. ScholarChain builds a temporal weighted coauthorship graph from DBLP plus three open scholarly enrichment datasets (OpenAlex, Crossref, ORCID) with Hadoop MapReduce and Apache Spark on Amazon EMR, resolves identities while preserving uncertainty, loads the result into Amazon Neptune, Amazon DynamoDB, ordinary Amazon S3 and Amazon S3 Vectors, and answers questions through runtime agents behind RESTful microservices. Every number in an answer comes from the graph and metric stores. Every claim cites an evidence item, and a claim that no evidence supports is removed, weakened or labelled (`CLAUDE.md`, "Architecture invariants" and "Provenance").

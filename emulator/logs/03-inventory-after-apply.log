@@ -1,0 +1,37 @@
+== sts
+000000000000
+== dynamodb tables
+scholarchain-emulator-ArtifactRegistry
+scholarchain-emulator-EntityLinkCache
+scholarchain-emulator-EvidenceBundle
+scholarchain-emulator-QuerySession
+scholarchain-emulator-RunLedger
+== s3 buckets
+scholarchain-emulator-000000000000-artifacts
+scholarchain-emulator-000000000000-curated
+scholarchain-emulator-000000000000-graph
+scholarchain-emulator-000000000000-logs
+scholarchain-emulator-000000000000-rag
+scholarchain-emulator-000000000000-raw
+scholarchain-emulator-000000000000-reports
+== sqs queues
+https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work
+https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work-dlq
+https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load
+https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load-dlq
+== ecr repos
+scholarchain-emulator/loader
+scholarchain-emulator/worker
+scholarchain-emulator/api
+== state machines
+scholarchain-emulator-pipeline
+== secrets
+scholarchain/anthropic-api-key
+scholarchain/voyage-api-key
+== bucket tags via S3 API (not S3 Control)
+TAGSET	expiration	2026-12-31
+TAGSET	owner	course-infra-owner
+TAGSET	project	scholarchain
+TAGSET	course	cs441
+TAGSET	environment	emulator
+TAGSET	purpose	reports

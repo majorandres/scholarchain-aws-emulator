@@ -169,9 +169,12 @@ object FakeStoreHarness {
 /** Remembers the keys written, so the AWS harness can remove exactly those. */
 private final class RecordingObjectStore(inner: ObjectStore, record: (String, String) => Unit)
     extends ObjectStore {
+  // Record only after the store accepted the key: a key it refuses before any call (such as "a//b")
+  // was never written, and cleanup's own key check would refuse it (found on AWS Emulator, 2026-11-30).
   def putIfAbsent(b: String, k: String, bytes: Array[Byte], s: String): ObjectPutResult = {
+    val r = inner.putIfAbsent(b, k, bytes, s)
     record(b, k)
-    inner.putIfAbsent(b, k, bytes, s)
+    r
   }
   def head(b: String, k: String): Option[ObjectMeta] = inner.head(b, k)
   def get(b: String, k: String): Option[StoredObject] = inner.get(b, k)

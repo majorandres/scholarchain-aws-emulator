@@ -1,0 +1,18 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project scholarchain-emulator-build from plugins.sbt...
+[info] loading project definition from /home/majorandres/scholarchain-emulator/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to scholarchain (in build file:/home/majorandres/scholarchain-emulator/)
+[info] scalafmt: Checking 35 Scala sources (/home/majorandres/scholarchain-emulator/modules/storage)...
+[success] Total time: 12 s, completed Nov 30, 2026, 12:35:28 AM
+Test run [36morg.scholarchain.storage.AwsStoresContractSuite[0m started
+[33m==> i [0m[33morg.scholarchain.storage.AwsStoresContractSuite[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.AwsStoresContractSuite[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.045s[0m
+Test run [36morg.scholarchain.storage.FileBackedStoresContractSuite[0m started
+[32morg.scholarchain.storage.FileBackedStoresContractSuite[0m: finished [90m0.679s[0m
+Test run [36morg.scholarchain.storage.FileBackedStoresContractSuite[0m finished: 0 failed, 0 ignored, 25 total [90m0.706s[0m
+Test run [36morg.scholarchain.storage.InMemoryStoresContractSuite[0m started
+[32morg.scholarchain.storage.InMemoryStoresContractSuite[0m: finished [90m0.68s[0m
+Test run [36morg.scholarchain.storage.InMemoryStoresContractSuite[0m finished: 0 failed, 0 ignored, 25 total [90m0.706s[0m
+[info] Passed: Total 50, Failed 0, Errors 0, Passed 50, Ignored 1
+[success] Total time: 2 s, completed Nov 30, 2026, 12:35:30 AM

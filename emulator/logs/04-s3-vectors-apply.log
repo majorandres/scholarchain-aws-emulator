@@ -1,0 +1,58 @@
+== init
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+== fmt/validate
+fmt-ok
+Success! The configuration is valid.
+
+== plan (targets module.s3_vectors, module.iam; refresh off)
+  # module.data_lake.aws_s3_bucket.this["artifacts"] is tainted, so must be replaced
+  # module.data_lake.aws_s3_bucket.this["curated"] is tainted, so must be replaced
+  # module.data_lake.aws_s3_bucket.this["graph"] is tainted, so must be replaced
+  # module.data_lake.aws_s3_bucket.this["logs"] is tainted, so must be replaced
+  # module.data_lake.aws_s3_bucket.this["rag"] is tainted, so must be replaced
+  # module.data_lake.aws_s3_bucket.this["raw"] is tainted, so must be replaced
+  # module.data_lake.aws_s3_bucket.this["reports"] is tainted, so must be replaced
+  # module.iam.data.aws_iam_policy_document.api will be read during apply
+  # (config refers to values not yet known)
+  # module.iam.data.aws_iam_policy_document.deployment will be read during apply
+  # (config refers to values not yet known)
+  # module.iam.data.aws_iam_policy_document.emr_ec2 will be read during apply
+  # (config refers to values not yet known)
+  # module.iam.data.aws_iam_policy_document.loader will be read during apply
+  # (config refers to values not yet known)
+  # module.iam.data.aws_iam_policy_document.worker will be read during apply
+  # (config refers to values not yet known)
+  # module.iam.aws_iam_role_policy.api will be created
+  # module.iam.aws_iam_role_policy.deployment will be created
+  # module.iam.aws_iam_role_policy.emr_ec2 will be created
+  # module.iam.aws_iam_role_policy.loader will be created
+  # module.iam.aws_iam_role_policy.worker will be created
+  # module.s3_vectors.aws_s3vectors_index.this["collaboration-community-v1"] will be created
+  # module.s3_vectors.aws_s3vectors_index.this["collaboration-path-v1"] will be created
+  # module.s3_vectors.aws_s3vectors_index.this["paper-abstract-v1"] will be created
+  # module.s3_vectors.aws_s3vectors_index.this["researcher-profile-v1"] will be created
+  # module.s3_vectors.aws_s3vectors_index.this["topic-institution-summary-v1"] will be created
+  # module.s3_vectors.aws_s3vectors_vector_bucket.this will be created
+Plan: 18 to add, 0 to change, 7 to destroy.
+== apply
+module.s3_vectors.aws_s3vectors_vector_bucket.this: Creation complete after 0s
+module.s3_vectors.aws_s3vectors_index.this["paper-abstract-v1"]: Creation complete after 0s
+module.s3_vectors.aws_s3vectors_index.this["collaboration-community-v1"]: Creation complete after 0s
+module.s3_vectors.aws_s3vectors_index.this["topic-institution-summary-v1"]: Creation complete after 0s
+module.s3_vectors.aws_s3vectors_index.this["researcher-profile-v1"]: Creation complete after 0s
+module.s3_vectors.aws_s3vectors_index.this["collaboration-path-v1"]: Creation complete after 0s
+Error: listing tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-raw): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-raw": dial tcp: lookup 000000000000.127.0.0.1: no such host
+Error: listing tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-curated): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-curated": dial tcp: lookup 000000000000.127.0.0.1: no such host
+Error: listing tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-graph): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-graph": dial tcp: lookup 000000000000.127.0.0.1: no such host
+Error: listing tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-reports): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-reports": dial tcp: lookup 000000000000.127.0.0.1: no such host
+Error: listing tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-logs): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-logs": dial tcp: lookup 000000000000.127.0.0.1: no such host
+Error: listing tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-rag): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-rag": dial tcp: lookup 000000000000.127.0.0.1: no such host
+Error: listing tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-artifacts): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-artifacts": dial tcp: lookup 000000000000.127.0.0.1: no such host
+== check with the AWS CLI
+scholarchain-emulator-000000000000-vectors
+collaboration-community-v1
+collaboration-path-v1
+paper-abstract-v1
+researcher-profile-v1
+topic-institution-summary-v1

@@ -1,0 +1,106 @@
+START 2026-11-30T06:42:13Z endpoint=https://127.0.0.1:9297 account=000000000000
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/tmp/scholarchain-emulator-truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=PKCS12
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/tmp/scholarchain-emulator-truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=PKCS12
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project scholarchain-emulator-build from plugins.sbt...
+[info] loading project definition from /home/majorandres/scholarchain-emulator/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to scholarchain (in build file:/home/majorandres/scholarchain-emulator/)
+[info] Defining storage / Test / testOptions
+[info] The new value will be used by storage / Test / test / testOptions, storage / Test / testOnly / testOptions, storage / Test / testQuick / testOptions
+[info] Reapplying settings...
+[info] set current project to scholarchain (in build file:/home/majorandres/scholarchain-emulator/)
+Test run [36morg.scholarchain.storage.AwsAdapterSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.AwsAdapterSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.FileBackedStoresContractSuite[0m started
+[33m==> i [0m[33morg.scholarchain.storage.FileBackedStoresContractSuite[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.VectorStoreSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.VectorStoreSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.GraphAndFileFakeSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.GraphAndFileFakeSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.EmbeddingQueueSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.EmbeddingQueueSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.Phase10FailureSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.Phase10FailureSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.Phase10JobsSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.Phase10JobsSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.FileVectorBackendSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.FileVectorBackendSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.AwsAdapterSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.048s[0m
+Test run [36morg.scholarchain.storage.FileBackedStoresContractSuite[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.049s[0m
+Test run [36morg.scholarchain.storage.FileVectorBackendSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.048s[0m
+Test run [36morg.scholarchain.storage.GraphAndFileFakeSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.048s[0m
+Test run [36morg.scholarchain.storage.VectorStoreSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.048s[0m
+Test run [36morg.scholarchain.storage.Phase10JobsSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.049s[0m
+Test run [36morg.scholarchain.storage.EmbeddingQueueSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.049s[0m
+Test run [36morg.scholarchain.storage.Phase10FailureSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.049s[0m
+Test run [36morg.scholarchain.storage.CsvAndRulesSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.CsvAndRulesSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.CsvAndRulesSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.InMemoryStoresContractSuite[0m started
+[33m==> i [0m[33morg.scholarchain.storage.InMemoryStoresContractSuite[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.InMemoryStoresContractSuite[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.StreamingAndFileSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.StreamingAndFileSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.StreamingAndFileSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.RetryAndSerializationSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.RetryAndSerializationSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.RetryAndSerializationSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.EmbedUnitCapSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.EmbedUnitCapSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.EmbedUnitCapSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.Phase10EvidenceItemsSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.Phase10EvidenceItemsSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.Phase10EvidenceItemsSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.FileGraphSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.FileGraphSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.FileGraphSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.001s[0m
+Test run [36morg.scholarchain.storage.CypherReaderSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.CypherReaderSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.CypherReaderSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.Phase10GraphSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.Phase10GraphSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.Phase10GraphSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.001s[0m
+Test run [36morg.scholarchain.storage.Phase9ReadsSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.Phase9ReadsSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.Phase9ReadsSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.SkipEntityLinksSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.SkipEntityLinksSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.TextChunkSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.TextChunkSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.SkipEntityLinksSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.001s[0m
+Test run [36morg.scholarchain.storage.TextChunkSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.001s[0m
+Test run [36morg.scholarchain.storage.K32ReloadUnknownLoadSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.K32ReloadUnknownLoadSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.K32ReloadUnknownLoadSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.001s[0m
+Test run [36morg.scholarchain.storage.NeptuneLoaderSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.NeptuneLoaderSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.Phase13LoaderSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.Phase13LoaderSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.NeptuneLoaderSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.Phase13LoaderSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.S3VectorsAdapterSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.S3VectorsAdapterSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.S3VectorsAdapterSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+Test run [36morg.scholarchain.storage.LoadServiceSpec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.LoadServiceSpec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.LoadServiceSpec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.002s[0m
+Test run [36morg.scholarchain.storage.RepairR1Spec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.RepairR1Spec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.RepairR1Spec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.002s[0m
+Test run [36morg.scholarchain.storage.K33ReloadUnknownLoad400Spec[0m started
+[33m==> i [0m[33morg.scholarchain.storage.K33ReloadUnknownLoad400Spec[0m[33m ignored[0m [90m0.0s[0m
+Test run [36morg.scholarchain.storage.K33ReloadUnknownLoad400Spec[0m finished: 0 failed, [33m1 ignored[0m, 0 total [90m0.0s[0m
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Test run [36morg.scholarchain.storage.AwsStoresContractSuite[0m started
+[91m==> X [0m[91morg.scholarchain.storage.AwsStoresContractSuite[0m.[91mgraph: vertices then edges load, and the reader answers with parameterized queries[0m [90m28.017s[0m java.util.concurrent.TimeoutException: test timed out after 30 seconds
+[32morg.scholarchain.storage.AwsStoresContractSuite[0m: finished [90m52.288s[0m
+Test run [36morg.scholarchain.storage.AwsStoresContractSuite[0m finished: [91m1 failed[0m, 0 ignored, 25 total [90m52.29s[0m
+[error] Failed: Total 25, Failed 1, Errors 0, Passed 24, Ignored 27
+[error] Failed tests:
+[error] 	org.scholarchain.storage.AwsStoresContractSuite
+[error] (storage / Test / test) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 52 s, completed Nov 30, 2026, 12:43:14 AM
+END 2026-11-30T06:43:15Z sbt exit=1
