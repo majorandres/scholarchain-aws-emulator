@@ -23,20 +23,20 @@ STEP 4/6 validate: terraform validate
 [32m[1mSuccess![0m The configuration is valid.
 [0m
 STEP 5/6 plan: terraform plan against the emulator (full output follows)
-module.iam.data.aws_iam_policy_document.ec2_trust: Reading...
-data.aws_caller_identity.current: Reading...
-module.iam.data.aws_iam_policy_document.ec2_trust: Read complete after 0s [id=2851119427]
-data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
 data.aws_availability_zones.available: Reading...
+module.iam.data.aws_iam_policy_document.ec2_trust: Reading...
+module.iam.data.aws_iam_policy_document.ec2_trust: Read complete after 0s [id=2851119427]
+data.aws_caller_identity.current: Reading...
 data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
-module.iam.data.aws_iam_policy_document.emr_service_trust: Reading...
-module.iam.data.aws_iam_policy_document.sfn: Reading...
+data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
 module.iam.data.aws_iam_policy_document.sfn_trust: Reading...
-module.iam.data.aws_iam_policy_document.emr_service_trust: Read complete after 0s [id=2258369178]
-module.iam.data.aws_iam_policy_document.ecs_tasks_trust: Reading...
+module.iam.data.aws_iam_policy_document.sfn: Reading...
 module.iam.data.aws_iam_policy_document.sfn_trust: Read complete after 0s [id=2512350086]
-module.iam.data.aws_iam_policy_document.deployment_trust: Reading...
 module.iam.data.aws_iam_policy_document.sfn: Read complete after 0s [id=1603069775]
+module.iam.data.aws_iam_policy_document.emr_service_trust: Reading...
+module.iam.data.aws_iam_policy_document.ecs_tasks_trust: Reading...
+module.iam.data.aws_iam_policy_document.emr_service_trust: Read complete after 0s [id=2258369178]
+module.iam.data.aws_iam_policy_document.deployment_trust: Reading...
 module.iam.data.aws_iam_policy_document.deployment_trust: Read complete after 0s [id=2705921516]
 module.iam.data.aws_iam_policy_document.ecs_tasks_trust: Read complete after 0s [id=353969280]
 
@@ -5437,282 +5437,265 @@ Saved the plan to:
 To perform exactly these actions, run the following command to apply:
     terraform apply "/home/majorandres/scholarchain-emulator/infra/terraform/envs/emulator/emulator.tfplan"
 STEP 6/6 apply: applying the saved plan to the emulator (account 000000000000)
-[0m[1mmodule.iam.aws_secretsmanager_secret.this["scholarchain/voyage-api-key"]: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc.this: Creating...[0m[0m
-[0m[1mmodule.iam.aws_secretsmanager_secret.this["scholarchain/anthropic-api-key"]: Creating...[0m[0m
-[0m[1mmodule.observability.aws_cloudwatch_metric_alarm.api_cpu: Creating...[0m[0m
-[0m[1mmodule.observability.aws_cloudwatch_log_group.sfn: Creating...[0m[0m
-[0m[1mmodule.iam.aws_iam_role.emr_ec2: Creating...[0m[0m
-[0m[1mmodule.dynamodb.aws_dynamodb_table.this["EvidenceBundle"]: Creating...[0m[0m
-[0m[1mmodule.observability.aws_cloudwatch_log_group.service["loader"]: Creating...[0m[0m
-[0m[1mmodule.observability.aws_cloudwatch_metric_alarm.neptune_cpu: Creating...[0m[0m
-[0m[1mmodule.dynamodb.aws_dynamodb_table.this["ArtifactRegistry"]: Creating...[0m[0m
-[0m[1mmodule.iam.aws_secretsmanager_secret.this["scholarchain/anthropic-api-key"]: Creation complete after 0s [id=arn:aws:secretsmanager:us-east-1:000000000000:secret:scholarchain/anthropic-api-key-XMn0F2][0m
-[0m[1mmodule.iam.aws_secretsmanager_secret.this["scholarchain/voyage-api-key"]: Creation complete after 0s [id=arn:aws:secretsmanager:us-east-1:000000000000:secret:scholarchain/voyage-api-key-EdR99P][0m
-[0m[1mmodule.observability.aws_cloudwatch_metric_alarm.api_cpu: Creation complete after 0s [id=scholarchain-emulator-api-cpu-high][0m
-[0m[1mmodule.iam.aws_iam_role.emr_ec2: Creation complete after 0s [id=scholarchain-emulator-emr-ec2][0m
-[0m[1mmodule.observability.aws_cloudwatch_log_group.sfn: Creation complete after 0s [id=/scholarchain-emulator/sfn/pipeline][0m
-[0m[1mmodule.observability.aws_cloudwatch_metric_alarm.neptune_cpu: Creation complete after 0s [id=scholarchain-emulator-neptune-cpu-high][0m
-[0m[1mmodule.observability.aws_cloudwatch_log_group.service["loader"]: Creation complete after 0s [id=/scholarchain-emulator/loader][0m
-[0m[1mmodule.observability.aws_cloudwatch_log_group.service["worker"]: Creating...[0m[0m
-[0m[1mmodule.dynamodb.aws_dynamodb_table.this["EntityLinkCache"]: Creating...[0m[0m
-[0m[1mmodule.dynamodb.aws_dynamodb_table.this["RunLedger"]: Creating...[0m[0m
-[0m[1mmodule.observability.aws_cloudwatch_log_group.service["api"]: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc.this: Creation complete after 0s [id=vpc-000000000000000df][0m
-[0m[1mmodule.dynamodb.aws_dynamodb_table.this["QuerySession"]: Creating...[0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue.dlq["embedding-work"]: Creating...[0m[0m
-[0m[1mmodule.observability.aws_cloudwatch_log_group.service["worker"]: Creation complete after 0s [id=/scholarchain-emulator/worker][0m
-[0m[1mmodule.observability.aws_cloudwatch_log_group.service["api"]: Creation complete after 0s [id=/scholarchain-emulator/api][0m
-[0m[1mmodule.messaging.aws_sqs_queue.dlq["graph-load"]: Creating...[0m[0m
 [0m[1mmodule.observability.aws_cloudwatch_dashboard.this: Creating...[0m[0m
-[0m[1mmodule.ecr.aws_ecr_repository.this["loader"]: Creating...[0m[0m
-[0m[1mmodule.observability.aws_cloudwatch_dashboard.this: Creation complete after 0s [id=scholarchain-emulator-overview][0m
-[0m[1mmodule.ecr.aws_ecr_repository.this["worker"]: Creating...[0m[0m
-[0m[1mmodule.ecr.aws_ecr_repository.this["loader"]: Creation complete after 0s [id=scholarchain-emulator/loader][0m
+[0m[1mmodule.observability.aws_cloudwatch_log_group.service["loader"]: Creating...[0m[0m
+[0m[1mmodule.observability.aws_cloudwatch_log_group.service["api"]: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role.emr_ec2: Creating...[0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue.dlq["graph-load"]: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc.this: Creating...[0m[0m
 [0m[1mmodule.ecr.aws_ecr_repository.this["api"]: Creating...[0m[0m
-[0m[1mmodule.ecr.aws_ecr_repository.this["worker"]: Creation complete after 0s [id=scholarchain-emulator/worker][0m
+[0m[1mmodule.messaging.aws_sqs_queue.dlq["embedding-work"]: Creating...[0m[0m
+[0m[1mmodule.observability.aws_cloudwatch_metric_alarm.api_cpu: Creating...[0m[0m
+[0m[1mmodule.observability.aws_cloudwatch_metric_alarm.neptune_cpu: Creating...[0m[0m
 [0m[1mmodule.ecr.aws_ecr_repository.this["api"]: Creation complete after 0s [id=scholarchain-emulator/api][0m
-[0m[1mmodule.iam.aws_iam_instance_profile.emr_ec2: Creating...[0m[0m
+[0m[1mmodule.observability.aws_cloudwatch_log_group.service["loader"]: Creation complete after 0s [id=/scholarchain-emulator/loader][0m
+[0m[1mmodule.ecr.aws_ecr_repository.this["worker"]: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role.emr_ec2: Creation complete after 0s [id=scholarchain-emulator-emr-ec2][0m
+[0m[1mmodule.observability.aws_cloudwatch_log_group.service["api"]: Creation complete after 0s [id=/scholarchain-emulator/api][0m
+[0m[1mmodule.observability.aws_cloudwatch_dashboard.this: Creation complete after 0s [id=scholarchain-emulator-overview][0m
+[0m[1mmodule.observability.aws_cloudwatch_log_group.sfn: Creating...[0m[0m
+[0m[1mmodule.iam.aws_secretsmanager_secret.this["scholarchain/anthropic-api-key"]: Creating...[0m[0m
+[0m[1mmodule.observability.aws_cloudwatch_metric_alarm.api_cpu: Creation complete after 0s [id=scholarchain-emulator-api-cpu-high][0m
+[0m[1mmodule.observability.aws_cloudwatch_log_group.service["worker"]: Creating...[0m[0m
+[0m[1mmodule.observability.aws_cloudwatch_metric_alarm.neptune_cpu: Creation complete after 0s [id=scholarchain-emulator-neptune-cpu-high][0m
+[0m[1mmodule.ecr.aws_ecr_repository.this["worker"]: Creation complete after 0s [id=scholarchain-emulator/worker][0m
+[0m[1mmodule.network.aws_vpc.this: Creation complete after 0s [id=vpc-000000000000000df][0m
+[0m[1mmodule.iam.aws_secretsmanager_secret.this["scholarchain/voyage-api-key"]: Creating...[0m[0m
+[0m[1mmodule.dynamodb.aws_dynamodb_table.this["EvidenceBundle"]: Creating...[0m[0m
+[0m[1mmodule.observability.aws_cloudwatch_log_group.sfn: Creation complete after 0s [id=/scholarchain-emulator/sfn/pipeline][0m
+[0m[1mmodule.iam.aws_iam_role.deployment: Creating...[0m[0m
+[0m[1mmodule.iam.aws_secretsmanager_secret.this["scholarchain/anthropic-api-key"]: Creation complete after 0s [id=arn:aws:secretsmanager:us-east-1:000000000000:secret:scholarchain/anthropic-api-key-ESt1Ur][0m
+[0m[1mmodule.iam.aws_iam_role.sfn: Creating...[0m[0m
+[0m[1mmodule.dynamodb.aws_dynamodb_table.this["EntityLinkCache"]: Creating...[0m[0m
+[0m[1mmodule.dynamodb.aws_dynamodb_table.this["ArtifactRegistry"]: Creating...[0m[0m
+[0m[1mmodule.observability.aws_cloudwatch_log_group.service["worker"]: Creation complete after 0s [id=/scholarchain-emulator/worker][0m
+[0m[1mmodule.iam.aws_secretsmanager_secret.this["scholarchain/voyage-api-key"]: Creation complete after 0s [id=arn:aws:secretsmanager:us-east-1:000000000000:secret:scholarchain/voyage-api-key-e1hkK8][0m
+[0m[1mmodule.dynamodb.aws_dynamodb_table.this["QuerySession"]: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role.deployment: Creation complete after 0s [id=scholarchain-emulator-deployment][0m
+[0m[1mmodule.ecr.aws_ecr_repository.this["loader"]: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role.sfn: Creation complete after 0s [id=scholarchain-emulator-sfn][0m
+[0m[1mmodule.dynamodb.aws_dynamodb_table.this["RunLedger"]: Creating...[0m[0m
+[0m[1mmodule.ecr.aws_ecr_repository.this["loader"]: Creation complete after 0s [id=scholarchain-emulator/loader][0m
 [0m[1mmodule.iam.aws_iam_role.emr_service: Creating...[0m[0m
-[0m[1mmodule.network.aws_security_group.loader: Creating...[0m[0m
+[0m[1mmodule.data_lake.aws_s3_bucket.this["raw"]: Creating...[0m[0m
+[0m[1mmodule.data_lake.aws_s3_bucket.this["logs"]: Creating...[0m[0m
 [0m[1mmodule.iam.aws_iam_role.emr_service: Creation complete after 0s [id=scholarchain-emulator-emr-service][0m
-[0m[1mmodule.iam.data.aws_iam_policy_document.emr_service_extra: Reading...[0m[0m
-[0m[1mmodule.iam.data.aws_iam_policy_document.emr_service_extra: Read complete after 0s [id=1786440893][0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_vector_bucket.this: Creating...[0m[0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_vector_bucket.this: Creation complete after 0s[0m
-[0m[1mmodule.iam.aws_iam_role.ecs["ecs-execution"]: Creating...[0m[0m
-[0m[1mmodule.iam.aws_iam_role.ecs["ecs-execution"]: Creation complete after 0s [id=scholarchain-emulator-ecs-execution][0m
-[0m[1mmodule.network.aws_security_group.worker: Creating...[0m[0m
-[0m[1mmodule.network.aws_security_group.loader: Creation complete after 0s [id=sg-000000000000000e7][0m
-[0m[1mmodule.iam.aws_iam_role.ecs["worker"]: Creating...[0m[0m
-[0m[1mmodule.iam.aws_iam_role.ecs["worker"]: Creation complete after 0s [id=scholarchain-emulator-worker][0m
+[0m[1mmodule.data_lake.aws_s3_bucket.this["reports"]: Creating...[0m[0m
+[0m[1mmodule.data_lake.aws_s3_bucket.this["artifacts"]: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role.ecs["api"]: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role.ecs["api"]: Creation complete after 0s [id=scholarchain-emulator-api][0m
+[0m[1mmodule.data_lake.aws_s3_bucket.this["rag"]: Creating...[0m[0m
+[0m[1mmodule.data_lake.aws_s3_bucket.this["curated"]: Creating...[0m[0m
 [0m[1mmodule.iam.aws_iam_role.ecs["loader"]: Creating...[0m[0m
 [0m[1mmodule.iam.aws_iam_role.ecs["loader"]: Creation complete after 0s [id=scholarchain-emulator-loader][0m
-[0m[1mmodule.network.aws_security_group.worker: Creation complete after 1s [id=sg-000000000000000e9][0m
-[0m[1mmodule.network.aws_security_group.emr_core: Creating...[0m[0m
-[0m[1mmodule.network.aws_security_group.api: Creating...[0m[0m
-[0m[1mmodule.network.aws_security_group.emr_core: Creation complete after 0s [id=sg-000000000000000eb][0m
-[0m[1mmodule.network.aws_security_group.api: Creation complete after 0s [id=sg-000000000000000ed][0m
-[0m[1mmodule.iam.aws_iam_role.ecs["api"]: Creating...[0m[0m
-[0m[1mmodule.network.aws_default_security_group.this: Creating...[0m[0m
-[0m[1mmodule.iam.aws_iam_role.ecs["api"]: Creation complete after 0s [id=scholarchain-emulator-api][0m
-[0m[1mmodule.network.aws_default_security_group.this: Creation complete after 0s [id=sg-000000000000000e4][0m
+[0m[1mmodule.iam.aws_iam_role.ecs["worker"]: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role.ecs["ecs-execution"]: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role.ecs["worker"]: Creation complete after 0s [id=scholarchain-emulator-worker][0m
+[0m[1mmodule.data_lake.aws_s3_bucket.this["graph"]: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_instance_profile.emr_ec2: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role.ecs["ecs-execution"]: Creation complete after 0s [id=scholarchain-emulator-ecs-execution][0m
+[0m[1mmodule.iam.data.aws_iam_policy_document.emr_service_extra: Reading...[0m[0m
+[0m[1mmodule.iam.data.aws_iam_policy_document.emr_service_extra: Read complete after 0s [id=1786440893][0m
 [0m[1mmodule.network.aws_route_table.public: Creating...[0m[0m
-[0m[1mmodule.network.aws_internet_gateway.this: Creating...[0m[0m
-[0m[1mmodule.network.aws_internet_gateway.this: Creation complete after 0s [id=igw-000000000000000f0][0m
-[0m[1mmodule.network.aws_security_group.neptune: Creating...[0m[0m
-[0m[1mmodule.network.aws_route_table.public: Creation complete after 0s [id=rtb-000000000000000ef][0m
-[0m[1mmodule.network.aws_security_group.emr_master: Creating...[0m[0m
-[0m[1mmodule.network.aws_security_group.neptune: Creation complete after 0s [id=sg-000000000000000f1][0m
-[0m[1mmodule.network.aws_route_table.app: Creating...[0m[0m
-[0m[1mmodule.network.aws_security_group.emr_master: Creation complete after 0s [id=sg-000000000000000f3][0m
 [0m[1mmodule.network.aws_security_group.emr_service: Creating...[0m[0m
-[0m[1mmodule.network.aws_route_table.app: Creation complete after 0s [id=rtb-000000000000000f5][0m
-[0m[1mmodule.network.aws_security_group.vpclink: Creating...[0m[0m
-[0m[1mmodule.network.aws_security_group.emr_service: Creation complete after 1s [id=sg-000000000000000f6][0m
-[0m[1mmodule.iam.aws_iam_role.sfn: Creating...[0m[0m
-[0m[1mmodule.network.aws_security_group.vpclink: Creation complete after 1s [id=sg-000000000000000f8][0m
-[0m[1mmodule.iam.aws_iam_role.sfn: Creation complete after 0s [id=scholarchain-emulator-sfn][0m
-[0m[1mmodule.iam.aws_iam_role.deployment: Creating...[0m[0m
+[0m[1mmodule.network.aws_route_table.public: Creation complete after 0s [id=rtb-000000000000000e7][0m
+[0m[1mmodule.network.aws_security_group.neptune: Creating...[0m[0m
+[0m[1mmodule.network.aws_security_group.emr_service: Creation complete after 0s [id=sg-000000000000000e8][0m
+[0m[1mmodule.network.aws_route_table.app: Creating...[0m[0m
+[0m[1mmodule.network.aws_security_group.neptune: Creation complete after 1s [id=sg-000000000000000ea][0m
+[0m[1mmodule.network.aws_default_security_group.this: Creating...[0m[0m
+[0m[1mmodule.network.aws_route_table.app: Creation complete after 0s [id=rtb-000000000000000ec][0m
+[0m[1mmodule.network.aws_default_security_group.this: Creation complete after 0s [id=sg-000000000000000e4][0m
+[0m[1mmodule.network.aws_security_group.emr_master: Creating...[0m[0m
+[0m[1mmodule.network.aws_internet_gateway.this: Creating...[0m[0m
+[0m[1mmodule.network.aws_internet_gateway.this: Creation complete after 0s [id=igw-000000000000000ef][0m
 [0m[1mmodule.network.aws_route_table.data: Creating...[0m[0m
-[0m[1mmodule.iam.aws_iam_role.deployment: Creation complete after 0s [id=scholarchain-emulator-deployment][0m
+[0m[1mmodule.network.aws_route_table.data: Creation complete after 0s [id=rtb-000000000000000f0][0m
+[0m[1mmodule.network.aws_security_group.api: Creating...[0m[0m
+[0m[1mmodule.network.aws_security_group.emr_master: Creation complete after 0s [id=sg-000000000000000ed][0m
+[0m[1mmodule.network.aws_security_group.worker: Creating...[0m[0m
+[0m[1mmodule.network.aws_security_group.api: Creation complete after 0s [id=sg-000000000000000f1][0m
+[0m[1mmodule.network.aws_security_group.vpclink: Creating...[0m[0m
+[0m[1mmodule.network.aws_security_group.worker: Creation complete after 0s [id=sg-000000000000000f3][0m
+[0m[1mmodule.network.aws_security_group.emr_core: Creating...[0m[0m
+[0m[1mmodule.network.aws_security_group.vpclink: Creation complete after 0s [id=sg-000000000000000f5][0m
+[0m[1mmodule.network.aws_security_group.loader: Creating...[0m[0m
+[0m[1mmodule.network.aws_security_group.emr_core: Creation complete after 0s [id=sg-000000000000000f7][0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_vector_bucket.this: Creating...[0m[0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_vector_bucket.this: Creation complete after 0s[0m
+[0m[1mmodule.iam.aws_iam_role_policy.sfn: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role_policy.sfn: Creation complete after 0s [id=scholarchain-emulator-sfn:emr-steps][0m
+[0m[1mmodule.ecr.aws_ecr_lifecycle_policy.this["loader"]: Creating...[0m[0m
+[0m[1mmodule.ecr.aws_ecr_lifecycle_policy.this["loader"]: Creation complete after 0s [id=scholarchain-emulator/loader][0m
 [0m[1mmodule.ecr.aws_ecr_lifecycle_policy.this["worker"]: Creating...[0m[0m
 [0m[1mmodule.ecr.aws_ecr_lifecycle_policy.this["worker"]: Creation complete after 0s [id=scholarchain-emulator/worker][0m
 [0m[1mmodule.ecr.aws_ecr_lifecycle_policy.this["api"]: Creating...[0m[0m
 [0m[1mmodule.ecr.aws_ecr_lifecycle_policy.this["api"]: Creation complete after 0s [id=scholarchain-emulator/api][0m
-[0m[1mmodule.ecr.aws_ecr_lifecycle_policy.this["loader"]: Creating...[0m[0m
-[0m[1mmodule.ecr.aws_ecr_lifecycle_policy.this["loader"]: Creation complete after 0s [id=scholarchain-emulator/loader][0m
-[0m[1mmodule.data_lake.aws_s3_bucket.this["curated"]: Creating...[0m[0m
-[0m[1mmodule.network.aws_route_table.data: Creation complete after 0s [id=rtb-000000000000000fa][0m
-[0m[1mmodule.data_lake.aws_s3_bucket.this["graph"]: Creating...[0m[0m
-[0m[1mmodule.data_lake.aws_s3_bucket.this["logs"]: Creating...[0m[0m
-[0m[1mmodule.data_lake.aws_s3_bucket.this["rag"]: Creating...[0m[0m
-[0m[1mmodule.data_lake.aws_s3_bucket.this["artifacts"]: Creating...[0m[0m
-[0m[1mmodule.data_lake.aws_s3_bucket.this["raw"]: Creating...[0m[0m
-[0m[1mmodule.data_lake.aws_s3_bucket.this["reports"]: Creating...[0m[0m
 [0m[1mmodule.iam.aws_iam_role_policy_attachment.emr_service: Creating...[0m[0m
+[0m[1mmodule.network.aws_security_group.loader: Creation complete after 0s [id=sg-000000000000000f9][0m
 [0m[1mmodule.iam.aws_iam_role_policy_attachment.emr_service: Creation complete after 0s [id=scholarchain-emulator-emr-service/arn:aws:iam::aws:policy/service-role/AmazonEMRServicePolicy_v2][0m
 [0m[1mmodule.iam.aws_iam_role_policy.emr_service_extra: Creating...[0m[0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["researcher-profile-v1"]: Creating...[0m[0m
-[0m[1mmodule.iam.aws_iam_role_policy.emr_service_extra: Creation complete after 0s [id=scholarchain-emulator-emr-service:pass-instance-profile-role][0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["researcher-profile-v1"]: Creation complete after 0s[0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["collaboration-community-v1"]: Creating...[0m[0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["topic-institution-summary-v1"]: Creating...[0m[0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["collaboration-community-v1"]: Creation complete after 0s[0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["topic-institution-summary-v1"]: Creation complete after 0s[0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["paper-abstract-v1"]: Creating...[0m[0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["collaboration-path-v1"]: Creating...[0m[0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["collaboration-path-v1"]: Creation complete after 0s[0m
-[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["paper-abstract-v1"]: Creation complete after 0s[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.worker_https: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.loader_https: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.worker_https: Creation complete after 0s [id=sgr-000000000000000fb][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.loader_https: Creation complete after 0s [id=sgr-000000000000000fc][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_self: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_https: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_self: Creation complete after 0s [id=sgr-000000000000000fe][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_https: Creation complete after 0s [id=sgr-000000000000000fd][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.api_https: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_self: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.api_https: Creation complete after 0s [id=sgr-000000000000000ff][0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_self: Creation complete after 0s [id=sgr-00000000000000100][0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["loader"]: Creating...[0m[0m
 [0m[1mmodule.network.aws_route.public_internet: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["loader"]: Creation complete after 0s [id=sgr-00000000000000101][0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["api"]: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["api"]: Creation complete after 0s [id=sgr-00000000000000102][0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["worker"]: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["worker"]: Creation complete after 0s [id=sgr-00000000000000103][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["worker"]: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["worker"]: Creation complete after 0s [id=sgr-00000000000000104][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["loader"]: Creating...[0m[0m
-[0m[1mmodule.network.aws_route.public_internet: Creation complete after 0s [id=r-rtb-000000000000000ef1080289494][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["loader"]: Creation complete after 0s [id=sgr-00000000000000105][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["api"]: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_from_core: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["api"]: Creation complete after 0s [id=sgr-00000000000000106][0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_from_core: Creation complete after 0s [id=sgr-00000000000000107][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_to_core: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_self: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_to_core: Creation complete after 0s [id=sgr-00000000000000108][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_self: Creation complete after 1s [id=sgr-00000000000000109][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_https: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_from_master: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_from_master: Creation complete after 0s [id=sgr-0000000000000010a][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_https: Creation complete after 0s [id=sgr-0000000000000010b][0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_self: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_to_master: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_self: Creation complete after 0s [id=sgr-0000000000000010c][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_to_master: Creation complete after 0s [id=sgr-0000000000000010d][0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_from_service: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_service_to_master: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_from_service: Creation complete after 0s [id=sgr-0000000000000010e][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_service_to_master: Creation complete after 0s [id=sgr-0000000000000010f][0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_service_from_master: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_to_service: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_service_from_master: Creation complete after 0s [id=sgr-00000000000000110][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_to_service: Creation complete after 0s [id=sgr-00000000000000111][0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_from_service: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_service_to_core: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_service_to_core: Creation complete after 0s [id=sgr-00000000000000113][0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_from_service: Creation complete after 0s [id=sgr-00000000000000112][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_to_service: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.vpclink_to_api: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_to_service: Creation complete after 0s [id=sgr-00000000000000114][0m
-[0m[1mmodule.network.aws_vpc_security_group_egress_rule.vpclink_to_api: Creation complete after 0s [id=sgr-00000000000000115][0m
-[0m[1mmodule.iam.aws_iam_role_policy.sfn: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.api_from_vpclink: Creating...[0m[0m
-[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.api_from_vpclink: Creation complete after 0s [id=sgr-00000000000000116][0m
-[0m[1mmodule.iam.aws_iam_role_policy.sfn: Creation complete after 0s [id=scholarchain-emulator-sfn:emr-steps][0m
-[0m[1mmodule.network.aws_subnet.data[1]: Creating...[0m[0m
-[0m[1mmodule.network.aws_subnet.data[0]: Creating...[0m[0m
-[0m[1mmodule.network.aws_subnet.data[1]: Creation complete after 0s [id=subnet-00000000000000117][0m
-[0m[1mmodule.network.aws_subnet.data[0]: Creation complete after 0s [id=subnet-00000000000000119][0m
-[0m[1mmodule.network.aws_subnet.app[0]: Creating...[0m[0m
-[0m[1mmodule.network.aws_subnet.app[1]: Creating...[0m[0m
-[0m[1mmodule.network.aws_subnet.app[0]: Creation complete after 0s [id=subnet-0000000000000011b][0m
-[0m[1mmodule.network.aws_subnet.app[1]: Creation complete after 0s [id=subnet-0000000000000011d][0m
-[0m[1mmodule.network.aws_subnet.public[1]: Creating...[0m[0m
-[0m[1mmodule.network.aws_subnet.public[0]: Creating...[0m[0m
-[0m[1mmodule.network.aws_subnet.public[0]: Creation complete after 0s [id=subnet-0000000000000011f][0m
-[0m[1mmodule.network.aws_subnet.public[1]: Creation complete after 0s [id=subnet-00000000000000121][0m
+[0m[1mmodule.iam.aws_iam_role_policy.emr_service_extra: Creation complete after 0s [id=scholarchain-emulator-emr-service:pass-instance-profile-role][0m
 [0m[1mmodule.network.aws_vpc_endpoint.dynamodb: Creating...[0m[0m
+[0m[1mmodule.network.aws_route.public_internet: Creation complete after 1s [id=r-rtb-000000000000000e71080289494][0m
 [0m[1mmodule.network.aws_vpc_endpoint.s3: Creating...[0m[0m
 [0m[1mmodule.iam.aws_iam_instance_profile.emr_ec2: Creation complete after 5s [id=scholarchain-emulator-emr-ec2][0m
-[0m[1mmodule.iam.data.aws_iam_policy_document.ecs_execution: Reading...[0m[0m
-[0m[1mmodule.iam.data.aws_iam_policy_document.ecs_execution: Read complete after 0s [id=3518530284][0m
-[0m[1mmodule.network.aws_route_table_association.data[1]: Creating...[0m[0m
-[0m[1mmodule.network.aws_route_table_association.data[1]: Creation complete after 0s [id=rtbassoc-00000000000000125][0m
-[0m[1mmodule.network.aws_route_table_association.data[0]: Creating...[0m[0m
-[0m[1mmodule.network.aws_route_table_association.data[0]: Creation complete after 0s [id=rtbassoc-00000000000000126][0m
-[0m[1mmodule.network.aws_route_table_association.app[1]: Creating...[0m[0m
-[0m[1mmodule.network.aws_route_table_association.app[1]: Creation complete after 0s [id=rtbassoc-00000000000000127][0m
-[0m[1mmodule.network.aws_route_table_association.app[0]: Creating...[0m[0m
-[0m[1mmodule.network.aws_route_table_association.app[0]: Creation complete after 0s [id=rtbassoc-00000000000000128][0m
-[0m[1mmodule.network.aws_route_table_association.public[1]: Creating...[0m[0m
-[0m[1mmodule.network.aws_route_table_association.public[1]: Creation complete after 0s [id=rtbassoc-00000000000000129][0m
-[0m[1mmodule.network.aws_route_table_association.public[0]: Creating...[0m[0m
-[0m[1mmodule.network.aws_route_table_association.public[0]: Creation complete after 0s [id=rtbassoc-0000000000000012a][0m
-[0m[1mmodule.workflow.aws_sfn_state_machine.pipeline: Creating...[0m[0m
-[0m[1mmodule.workflow.aws_sfn_state_machine.pipeline: Creation complete after 0s [id=arn:aws:states:us-east-1:000000000000:stateMachine:scholarchain-emulator-pipeline][0m
-[0m[1mmodule.iam.aws_iam_role_policy.ecs_execution: Creating...[0m[0m
-[0m[1mmodule.iam.aws_iam_role_policy.ecs_execution: Creation complete after 0s [id=scholarchain-emulator-ecs-execution:execution][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_self: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_self: Creation complete after 0s [id=sgr-000000000000000fd][0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_from_service: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_from_service: Creation complete after 0s [id=sgr-000000000000000fe][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_service_to_master: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_service_to_master: Creation complete after 0s [id=sgr-000000000000000ff][0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_self: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_self: Creation complete after 0s [id=sgr-00000000000000100][0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_service_from_master: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_service_from_master: Creation complete after 0s [id=sgr-00000000000000101][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_to_service: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_to_service: Creation complete after 0s [id=sgr-00000000000000102][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_https: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_https: Creation complete after 0s [id=sgr-00000000000000103][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.api_https: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.api_https: Creation complete after 0s [id=sgr-00000000000000104][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.worker_https: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.worker_https: Creation complete after 0s [id=sgr-00000000000000105][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.vpclink_to_api: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.vpclink_to_api: Creation complete after 0s [id=sgr-00000000000000106][0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.api_from_vpclink: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.api_from_vpclink: Creation complete after 0s [id=sgr-00000000000000107][0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_from_master: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_from_master: Creation complete after 0s [id=sgr-00000000000000108][0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_self: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_self: Creation complete after 0s [id=sgr-00000000000000109][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_service_to_core: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_service_to_core: Creation complete after 0s [id=sgr-0000000000000010a][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_https: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_https: Creation complete after 0s [id=sgr-0000000000000010b][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_to_master: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_to_master: Creation complete after 0s [id=sgr-0000000000000010c][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_self: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_self: Creation complete after 0s [id=sgr-0000000000000010d][0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_from_core: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_master_from_core: Creation complete after 0s [id=sgr-0000000000000010e][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_to_service: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_core_to_service: Creation complete after 0s [id=sgr-0000000000000010f][0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_from_service: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.emr_core_from_service: Creation complete after 0s [id=sgr-00000000000000110][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_to_core: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.emr_master_to_core: Creation complete after 0s [id=sgr-00000000000000111][0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["paper-abstract-v1"]: Creating...[0m[0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["paper-abstract-v1"]: Creation complete after 0s[0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["collaboration-path-v1"]: Creating...[0m[0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["collaboration-path-v1"]: Creation complete after 0s[0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["topic-institution-summary-v1"]: Creating...[0m[0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["topic-institution-summary-v1"]: Creation complete after 0s[0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["researcher-profile-v1"]: Creating...[0m[0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["researcher-profile-v1"]: Creation complete after 0s[0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["collaboration-community-v1"]: Creating...[0m[0m
+[0m[1mmodule.s3_vectors.aws_s3vectors_index.this["collaboration-community-v1"]: Creation complete after 0s[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.loader_https: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.loader_https: Creation complete after 0s [id=sgr-00000000000000112][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["worker"]: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["worker"]: Creation complete after 0s [id=sgr-00000000000000113][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["api"]: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["api"]: Creation complete after 0s [id=sgr-00000000000000114][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["loader"]: Creating...[0m[0m
 [0m[1mmodule.dynamodb.aws_dynamodb_table.this["EvidenceBundle"]: Creation complete after 6s [id=scholarchain-emulator-EvidenceBundle][0m
-[0m[1mmodule.dynamodb.aws_dynamodb_table.this["ArtifactRegistry"]: Creation complete after 6s [id=scholarchain-emulator-ArtifactRegistry][0m
+[0m[1mmodule.network.aws_vpc_security_group_egress_rule.to_neptune["loader"]: Creation complete after 0s [id=sgr-00000000000000115][0m
 [0m[1mmodule.dynamodb.aws_dynamodb_table.this["EntityLinkCache"]: Creation complete after 6s [id=scholarchain-emulator-EntityLinkCache][0m
+[0m[1mmodule.dynamodb.aws_dynamodb_table.this["ArtifactRegistry"]: Creation complete after 6s [id=scholarchain-emulator-ArtifactRegistry][0m
 [0m[1mmodule.dynamodb.aws_dynamodb_table.this["RunLedger"]: Creation complete after 6s [id=scholarchain-emulator-RunLedger][0m
-[0m[1mmodule.network.aws_vpc_endpoint.dynamodb: Creation complete after 5s [id=vpce-00000000000000124][0m
-[0m[1mmodule.network.aws_vpc_endpoint.s3: Creation complete after 5s [id=vpce-00000000000000123][0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["loader"]: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["worker"]: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["api"]: Creating...[0m[0m
+[0m[1mmodule.network.aws_subnet.data[1]: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["worker"]: Creation complete after 0s [id=sgr-00000000000000116][0m
+[0m[1mmodule.workflow.aws_sfn_state_machine.pipeline: Creating...[0m[0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["loader"]: Creation complete after 0s [id=sgr-00000000000000118][0m
+[0m[1mmodule.network.aws_vpc_security_group_ingress_rule.neptune_from["api"]: Creation complete after 0s [id=sgr-00000000000000117][0m
+[0m[1mmodule.network.aws_subnet.data[1]: Creation complete after 0s [id=subnet-00000000000000119][0m
+[0m[1mmodule.network.aws_subnet.public[1]: Creating...[0m[0m
+[0m[1mmodule.workflow.aws_sfn_state_machine.pipeline: Creation complete after 0s [id=arn:aws:states:us-east-1:000000000000:stateMachine:scholarchain-emulator-pipeline][0m
+[0m[1mmodule.network.aws_subnet.data[0]: Creating...[0m[0m
+[0m[1mmodule.network.aws_subnet.public[0]: Creating...[0m[0m
+[0m[1mmodule.network.aws_subnet.app[0]: Creating...[0m[0m
+[0m[1mmodule.network.aws_subnet.public[1]: Creation complete after 0s [id=subnet-0000000000000011b][0m
+[0m[1mmodule.network.aws_subnet.public[0]: Creation complete after 0s [id=subnet-0000000000000011f][0m
+[0m[1mmodule.iam.data.aws_iam_policy_document.ecs_execution: Reading...[0m[0m
+[0m[1mmodule.network.aws_subnet.app[1]: Creating...[0m[0m
+[0m[1mmodule.iam.data.aws_iam_policy_document.ecs_execution: Read complete after 0s [id=307500748][0m
+[0m[1mmodule.network.aws_subnet.data[0]: Creation complete after 0s [id=subnet-0000000000000011d][0m
+[0m[1mmodule.network.aws_subnet.app[0]: Creation complete after 0s [id=subnet-00000000000000121][0m
+[0m[1mmodule.network.aws_subnet.app[1]: Creation complete after 0s [id=subnet-00000000000000123][0m
+[0m[1mmodule.network.aws_route_table_association.public[1]: Creating...[0m[0m
+[0m[1mmodule.network.aws_route_table_association.public[0]: Creating...[0m[0m
+[0m[1mmodule.network.aws_route_table_association.data[1]: Creating...[0m[0m
+[0m[1mmodule.iam.aws_iam_role_policy.ecs_execution: Creating...[0m[0m
+[0m[1mmodule.network.aws_route_table_association.data[0]: Creating...[0m[0m
+[0m[1mmodule.network.aws_route_table_association.data[1]: Creation complete after 0s [id=rtbassoc-00000000000000125][0m
+[0m[1mmodule.network.aws_route_table_association.public[1]: Creation complete after 0s [id=rtbassoc-00000000000000128][0m
+[0m[1mmodule.iam.aws_iam_role_policy.ecs_execution: Creation complete after 0s [id=scholarchain-emulator-ecs-execution:execution][0m
+[0m[1mmodule.network.aws_route_table_association.public[0]: Creation complete after 0s [id=rtbassoc-00000000000000127][0m
+[0m[1mmodule.network.aws_route_table_association.data[0]: Creation complete after 0s [id=rtbassoc-00000000000000126][0m
+[0m[1mmodule.network.aws_route_table_association.app[0]: Creating...[0m[0m
+[0m[1mmodule.network.aws_route_table_association.app[1]: Creating...[0m[0m
+[0m[1mmodule.network.aws_route_table_association.app[0]: Creation complete after 0s [id=rtbassoc-00000000000000129][0m
+[0m[1mmodule.network.aws_route_table_association.app[1]: Creation complete after 0s [id=rtbassoc-0000000000000012a][0m
+[0m[1mmodule.network.aws_vpc_endpoint.dynamodb: Creation complete after 5s [id=vpce-000000000000000fb][0m
+[0m[1mmodule.network.aws_vpc_endpoint.s3: Creation complete after 5s [id=vpce-000000000000000fc][0m
 [0m[1mmodule.network.aws_vpc_security_group_egress_rule.neptune_to_s3: Creating...[0m[0m
 [0m[1mmodule.network.aws_vpc_security_group_egress_rule.neptune_to_s3: Creation complete after 0s [id=sgr-0000000000000012b][0m
-[0m[1mmodule.dynamodb.aws_dynamodb_table.this["QuerySession"]: Still creating... [00m07s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue.dlq["embedding-work"]: Still creating... [00m07s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue.dlq["graph-load"]: Still creating... [00m07s elapsed][0m[0m
-[0m[1mmodule.dynamodb.aws_dynamodb_table.this["QuerySession"]: Creation complete after 10s [id=scholarchain-emulator-QuerySession][0m
-[0m[1mmodule.messaging.aws_sqs_queue.dlq["embedding-work"]: Still creating... [00m17s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue.dlq["graph-load"]: Still creating... [00m17s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue.dlq["graph-load"]: Creation complete after 22s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load-dlq][0m
-[0m[1mmodule.messaging.aws_sqs_queue.dlq["embedding-work"]: Creation complete after 22s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work-dlq][0m
+[0m[1mmodule.dynamodb.aws_dynamodb_table.this["QuerySession"]: Creation complete after 9s [id=scholarchain-emulator-QuerySession][0m
+[0m[1mmodule.messaging.aws_sqs_queue.dlq["embedding-work"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue.dlq["graph-load"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue.dlq["embedding-work"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue.dlq["graph-load"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue.dlq["graph-load"]: Creation complete after 25s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load-dlq][0m
+[0m[1mmodule.messaging.aws_sqs_queue.dlq["embedding-work"]: Creation complete after 25s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work-dlq][0m
 [0m[1mmodule.messaging.data.aws_iam_policy_document.dlq_tls_only["embedding-work"]: Reading...[0m[0m
 [0m[1mmodule.messaging.data.aws_iam_policy_document.dlq_tls_only["graph-load"]: Reading...[0m[0m
-[0m[1mmodule.messaging.data.aws_iam_policy_document.dlq_tls_only["graph-load"]: Read complete after 0s [id=1456478565][0m
-[0m[1mmodule.messaging.data.aws_iam_policy_document.dlq_tls_only["embedding-work"]: Read complete after 0s [id=3976867962][0m
 [0m[1mmodule.messaging.aws_sqs_queue.this["graph-load"]: Creating...[0m[0m
+[0m[1mmodule.messaging.data.aws_iam_policy_document.dlq_tls_only["embedding-work"]: Read complete after 0s [id=3976867962][0m
+[0m[1mmodule.messaging.data.aws_iam_policy_document.dlq_tls_only["graph-load"]: Read complete after 0s [id=1456478565][0m
 [0m[1mmodule.messaging.aws_sqs_queue.this["embedding-work"]: Creating...[0m[0m
 [0m[1mmodule.observability.aws_cloudwatch_metric_alarm.dlq_not_empty["graph-load"]: Creating...[0m[0m
 [0m[1mmodule.observability.aws_cloudwatch_metric_alarm.dlq_not_empty["embedding-work"]: Creating...[0m[0m
-[0m[1mmodule.observability.aws_cloudwatch_metric_alarm.dlq_not_empty["embedding-work"]: Creation complete after 0s [id=scholarchain-emulator-embedding-work-dlq-not-empty][0m
 [0m[1mmodule.observability.aws_cloudwatch_metric_alarm.dlq_not_empty["graph-load"]: Creation complete after 0s [id=scholarchain-emulator-graph-load-dlq-not-empty][0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["embedding-work"]: Creating...[0m[0m
+[0m[1mmodule.observability.aws_cloudwatch_metric_alarm.dlq_not_empty["embedding-work"]: Creation complete after 0s [id=scholarchain-emulator-embedding-work-dlq-not-empty][0m
 [0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["graph-load"]: Creating...[0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue.this["embedding-work"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["embedding-work"]: Creating...[0m[0m
 [0m[1mmodule.messaging.aws_sqs_queue.this["graph-load"]: Still creating... [00m10s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["embedding-work"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue.this["embedding-work"]: Still creating... [00m10s elapsed][0m[0m
 [0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["graph-load"]: Still creating... [00m10s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue.this["embedding-work"]: Still creating... [00m17s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue.this["graph-load"]: Still creating... [00m17s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["graph-load"]: Still creating... [00m17s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["embedding-work"]: Still creating... [00m17s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue.this["graph-load"]: Creation complete after 22s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load][0m
-[0m[1mmodule.messaging.aws_sqs_queue.this["embedding-work"]: Creation complete after 22s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work][0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["embedding-work"]: Creation complete after 22s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work-dlq][0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["graph-load"]: Creation complete after 22s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load-dlq][0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["embedding-work"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue.this["graph-load"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue.this["embedding-work"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["embedding-work"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["graph-load"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue.this["embedding-work"]: Creation complete after 25s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work][0m
+[0m[1mmodule.messaging.aws_sqs_queue.this["graph-load"]: Creation complete after 25s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load][0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["graph-load"]: Creation complete after 25s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load-dlq][0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.dlq["embedding-work"]: Creation complete after 25s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work-dlq][0m
 [0m[1mmodule.messaging.data.aws_iam_policy_document.tls_only["graph-load"]: Reading...[0m[0m
 [0m[1mmodule.messaging.data.aws_iam_policy_document.tls_only["embedding-work"]: Reading...[0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["embedding-work"]: Creating...[0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["graph-load"]: Creating...[0m[0m
 [0m[1mmodule.messaging.data.aws_iam_policy_document.tls_only["graph-load"]: Read complete after 0s [id=1987240157][0m
+[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["graph-load"]: Creating...[0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["embedding-work"]: Creating...[0m[0m
 [0m[1mmodule.messaging.data.aws_iam_policy_document.tls_only["embedding-work"]: Read complete after 0s [id=1922546056][0m
 [0m[1mmodule.messaging.aws_sqs_queue_policy.this["embedding-work"]: Creating...[0m[0m
 [0m[1mmodule.messaging.aws_sqs_queue_policy.this["graph-load"]: Creating...[0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["embedding-work"]: Still creating... [00m10s elapsed][0m[0m
 [0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["graph-load"]: Still creating... [00m10s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.this["embedding-work"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["embedding-work"]: Still creating... [00m10s elapsed][0m[0m
 [0m[1mmodule.messaging.aws_sqs_queue_policy.this["graph-load"]: Still creating... [00m10s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["graph-load"]: Still creating... [00m17s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["embedding-work"]: Still creating... [00m17s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.this["graph-load"]: Still creating... [00m17s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.this["embedding-work"]: Still creating... [00m17s elapsed][0m[0m
-[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["graph-load"]: Creation complete after 22s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load-dlq][0m
-[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["embedding-work"]: Creation complete after 22s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work-dlq][0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.this["graph-load"]: Creation complete after 22s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load][0m
-[0m[1mmodule.messaging.aws_sqs_queue_policy.this["embedding-work"]: Creation complete after 22s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work][0m
-[31m╷[0m[0m
-[31m│[0m [0m[1m[31mError: [0m[0m[1mlisting tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-logs): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-logs": dial tcp: lookup 000000000000.127.0.0.1: no such host[0m
-[31m│[0m [0m
-[31m│[0m [0m[0m  with module.data_lake.aws_s3_bucket.this["logs"],
-[31m│[0m [0m  on ../../modules/data_lake/main.tf line 28, in resource "aws_s3_bucket" "this":
-[31m│[0m [0m  28: resource "aws_s3_bucket" "this" [4m{[0m[0m
-[31m│[0m [0m
-[31m╵[0m[0m
-[31m╷[0m[0m
-[31m│[0m [0m[1m[31mError: [0m[0m[1mlisting tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-graph): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-graph": dial tcp: lookup 000000000000.127.0.0.1: no such host[0m
-[31m│[0m [0m
-[31m│[0m [0m[0m  with module.data_lake.aws_s3_bucket.this["graph"],
-[31m│[0m [0m  on ../../modules/data_lake/main.tf line 28, in resource "aws_s3_bucket" "this":
-[31m│[0m [0m  28: resource "aws_s3_bucket" "this" [4m{[0m[0m
-[31m│[0m [0m
-[31m╵[0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.this["embedding-work"]: Still creating... [00m10s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["embedding-work"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["graph-load"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.this["graph-load"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.this["embedding-work"]: Still creating... [00m20s elapsed][0m[0m
+[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["embedding-work"]: Creation complete after 25s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work-dlq][0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.this["graph-load"]: Creation complete after 25s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load][0m
+[0m[1mmodule.messaging.aws_sqs_queue_redrive_allow_policy.dlq["graph-load"]: Creation complete after 25s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-graph-load-dlq][0m
+[0m[1mmodule.messaging.aws_sqs_queue_policy.this["embedding-work"]: Creation complete after 25s [id=https://127.0.0.1:9297/000000000000/scholarchain-emulator-embedding-work][0m
 [31m╷[0m[0m
 [31m│[0m [0m[1m[31mError: [0m[0m[1mlisting tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-curated): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-curated": dial tcp: lookup 000000000000.127.0.0.1: no such host[0m
 [31m│[0m [0m
@@ -5730,9 +5713,17 @@ STEP 6/6 apply: applying the saved plan to the emulator (account 000000000000)
 [31m│[0m [0m
 [31m╵[0m[0m
 [31m╷[0m[0m
-[31m│[0m [0m[1m[31mError: [0m[0m[1mlisting tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-artifacts): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-artifacts": dial tcp: lookup 000000000000.127.0.0.1: no such host[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mlisting tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-raw): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-raw": dial tcp: lookup 000000000000.127.0.0.1: no such host[0m
 [31m│[0m [0m
-[31m│[0m [0m[0m  with module.data_lake.aws_s3_bucket.this["artifacts"],
+[31m│[0m [0m[0m  with module.data_lake.aws_s3_bucket.this["raw"],
+[31m│[0m [0m  on ../../modules/data_lake/main.tf line 28, in resource "aws_s3_bucket" "this":
+[31m│[0m [0m  28: resource "aws_s3_bucket" "this" [4m{[0m[0m
+[31m│[0m [0m
+[31m╵[0m[0m
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mlisting tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-logs): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-logs": dial tcp: lookup 000000000000.127.0.0.1: no such host[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m  with module.data_lake.aws_s3_bucket.this["logs"],
 [31m│[0m [0m  on ../../modules/data_lake/main.tf line 28, in resource "aws_s3_bucket" "this":
 [31m│[0m [0m  28: resource "aws_s3_bucket" "this" [4m{[0m[0m
 [31m│[0m [0m
@@ -5746,9 +5737,17 @@ STEP 6/6 apply: applying the saved plan to the emulator (account 000000000000)
 [31m│[0m [0m
 [31m╵[0m[0m
 [31m╷[0m[0m
-[31m│[0m [0m[1m[31mError: [0m[0m[1mlisting tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-raw): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-raw": dial tcp: lookup 000000000000.127.0.0.1: no such host[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mlisting tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-artifacts): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-artifacts": dial tcp: lookup 000000000000.127.0.0.1: no such host[0m
 [31m│[0m [0m
-[31m│[0m [0m[0m  with module.data_lake.aws_s3_bucket.this["raw"],
+[31m│[0m [0m[0m  with module.data_lake.aws_s3_bucket.this["artifacts"],
+[31m│[0m [0m  on ../../modules/data_lake/main.tf line 28, in resource "aws_s3_bucket" "this":
+[31m│[0m [0m  28: resource "aws_s3_bucket" "this" [4m{[0m[0m
+[31m│[0m [0m
+[31m╵[0m[0m
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mlisting tags for S3 (Simple Storage) Bucket (scholarchain-emulator-000000000000-graph): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Ascholarchain-emulator-000000000000-graph": dial tcp: lookup 000000000000.127.0.0.1: no such host[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m  with module.data_lake.aws_s3_bucket.this["graph"],
 [31m│[0m [0m  on ../../modules/data_lake/main.tf line 28, in resource "aws_s3_bucket" "this":
 [31m│[0m [0m  28: resource "aws_s3_bucket" "this" [4m{[0m[0m
 [31m│[0m [0m

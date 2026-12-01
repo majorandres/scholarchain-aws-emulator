@@ -18,7 +18,7 @@ Demonstration video: **[VIDEO LINK]**
 | E1 | Deploy the infrastructure with Terraform | `infra/terraform/envs/emulator` (the same modules as the real `envs/course` stack) through `scripts/emulator-check.sh` | Plan: 155 to add. 125 state entries created: VPC, subnets, security groups, 5 DynamoDB tables, 7 S3 buckets, 4 SQS queues with redrive, 3 ECR repositories, IAM roles, 2 Secrets Manager containers, a Step Functions state machine, CloudWatch alarms, logs and dashboard. The S3 buckets' tag read failed (S3 Control, see section 5). |
 | E2 | Add S3 Vectors, which the Phase 12 emulator root had left out as "unconfirmed" | `infra/terraform/modules/s3_vectors` | 1 vector bucket and all 5 indexes (1024 dimensions, cosine) created and listed. |
 | E3 | Run the application's storage contract suite against the emulator | `AwsStoresContractSuite`: the real AWS adapters `S3ObjectStore`, `DynamoItemTable`, `S3VectorsBackend` and the Neptune loader and reader, through the same `StoresContract` tests that the in-memory and file-backed stores pass in `sbt check` | 23 of 25 passed. The 22 non-graph tests that passed on real AWS in Phase 14 also passed here. The same harness bug failed in both places. |
-| E4 | Fix that harness bug and verify the fix on the emulator | `StoreHarness.scala`, `RecordingObjectStore` | Fixed: 24 of 25 pass. The only failure left is the Neptune load-and-query test. |
+| E4 | Fix that harness bug and verify the fix on the emulator | `StoreHarness.scala`, `RecordingObjectStore` | Fixed: 24 of 25 pass. The only failure left is the Neptune load-and-query test. (One of four runs, the one in the video, gave 22 of 25 after an unexplained TLS error on S3 Vectors; see E4.) |
 | E5 | Dead-letter queue and redrive | the SQS queues and redrive policy from `infra/terraform/modules/messaging` | 8 of 8 checks passed: a message received 5 times without being deleted moved to the DLQ, and `StartMessageMoveTask` moved it back. The live AWS runs never showed dead-letter behaviour. |
 
 The logs of every run are in [`logs/`](logs/).
@@ -178,6 +178,14 @@ Rerun on the emulator after the fix: **Total 25, Passed 24, Failed 1**. The malf
 passes; the only failure left is the Neptune load-and-query test. The in-memory and file-backed contract
 suites, which share this harness file, still pass (`logs/08-local-contract-suites.log`).
 
+**One run did not match.** In the run recorded for the video (`logs/demo/e3-storage-contract.log`),
+the suite gave **22 of 25**: besides the Neptune test, both S3 Vectors tests failed. Every S3 Vectors call
+from the JVM was refused at the TLS step (`SSLHandshakeException: PKIX path building failed`, 7 times),
+while the S3 and DynamoDB calls in the same JVM, to the same endpoint, succeeded. Three other runs of the
+same steps, including one on a fresh emulator straight after it (`logs/09-storage-contract-rerun.log`), gave 24 of 25 with no TLS error, and the
+trust store held the emulator's certificate each time. I could not find the cause, so I report it as an
+intermittent, unexplained failure rather than guess. The video shows that run, with an on-screen note.
+
 ### E5. Dead-letter queue and redrive (`logs/06`)
 
 [`run-sqs-dlq.sh`](run-sqs-dlq.sh) uses the queues created by `modules/messaging`
@@ -208,6 +216,8 @@ The live AWS demo could not show dead-letter behaviour (Phase 15). Here it took 
   autoscaling or the IAM least-privilege policies; those results in the project come from real AWS.
 - **Java needs a trust store.** The JVM ignores `AWS_CA_BUNDLE`; the emulator's `truststore.p12` replaces
   the JDK's authorities, so a build tool that also downloads from Maven needs a combined trust store.
+- **One intermittent TLS failure.** In 1 of 4 suite runs, every S3 Vectors call from Java failed the TLS
+  certificate check while S3 and DynamoDB calls worked (E4, "One run did not match"). Not reproduced.
 - **Fidelity is measured, not assumed.** A passing test on the emulator means "matches the emulator";
   for the storage layer, E3 shows it also matched AWS, test for test.
 
@@ -240,6 +250,6 @@ Or run all of it with pauses, as in the video: `bash emulator/demo.sh` (it start
 - `run-storage-contract.sh`: E3 and E4.
 - `run-sqs-dlq.sh`: E5.
 - `demo.sh`: the live demonstration in the video (a fresh emulator, then E1 to E5 with pauses).
-- `logs/`: the output of every run (`logs/demo/` is the demonstration run).
+- `logs/`: the output of every run (`logs/demo/` is the run in the video).
 - Changed outside this folder: `infra/terraform/envs/emulator/main.tf` (E2) and
   `modules/storage/src/test/scala/org/scholarchain/storage/StoreHarness.scala` (E4).
