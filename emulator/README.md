@@ -9,7 +9,7 @@ ScholarChain, my CS441 project, on my own machine without an AWS bill. The repos
 submitted project at tag `v1.0` (commit `bd5cec3`) on a branch `emulator-bonus`. The submitted repository
 is unchanged. Everything here ran against the emulator's single fake account, `000000000000`.
 
-Demonstration video: **[VIDEO LINK]**
+Demonstration video: **https://youtu.be/UffjKKLcTxI**
 
 ## 1. What I tested, in one table
 
